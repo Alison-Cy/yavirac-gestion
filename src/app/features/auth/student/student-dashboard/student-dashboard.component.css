@@ -1,0 +1,326 @@
+/* ================= VARIABLES ================= */
+:host {
+  --blue: #2563eb;
+  --blue-dark: #1e40af;
+  --orange: #f97316;
+  --orange-soft: #ffedd5;
+
+  --bg: #f8fafc;
+  --sidebar: #020617;
+
+  --text: #0f172a;
+  --muted: #64748b;
+  --white: #ffffff;
+  --border: #e5e7eb;
+
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+}
+
+/* ================= BASE ================= */
+* {
+  box-sizing: border-box;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc, #eef2ff);
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  color: var(--text);
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 270px;
+  background: linear-gradient(180deg, var(--sidebar), #020617);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #1f2937;
+}
+
+.student-summary {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--orange));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.student-info span {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.student-info small {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* ================= NAV ================= */
+.sidebar-nav {
+  padding: 1rem;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  color: #cbd5e1;
+  transition: 0.25s;
+}
+
+.nav-item svg {
+  flex-shrink: 0;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  background: linear-gradient(90deg, var(--blue), var(--blue-dark));
+  color: var(--white);
+}
+
+/* ================= LOGOUT ================= */
+.logout-btn {
+  margin: 1rem;
+  padding: 0.7rem;
+  border-radius: 0.6rem;
+  border: none;
+  cursor: pointer;
+  background: rgba(220,38,38,0.15);
+  color: #fecaca;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+/* ================= MAIN ================= */
+.main-content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+/* ================= HEADER ================= */
+.dashboard-header {
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ================= CONTENT ================= */
+.content-section {
+  background: var(--white);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.sub-title {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+
+/* ================= FORMS ================= */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+}
+
+.form-group input.invalid {
+  border-color: var(--danger);
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.7rem;
+}
+
+.divider {
+  margin: 2rem 0;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ================= BUTTONS ================= */
+.btn-edit,
+.btn-save,
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.6rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-edit {
+  background: #e5e7eb;
+}
+
+.btn-save {
+  background: linear-gradient(90deg, var(--blue), var(--blue-dark));
+  color: var(--white);
+}
+
+.btn-cancel {
+  background: #fee2e2;
+  color: var(--danger);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ================= INFO / GRADES ================= */
+.info-grid,
+.grades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.info-card,
+.grade-card {
+  background: #f8fafc;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.grade-card.final {
+  background: linear-gradient(135deg, var(--orange-soft), #fff);
+}
+
+.grade-card span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.grade-card strong {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* ================= STATUS ================= */
+.status-approved {
+  color: var(--success);
+}
+
+.status-pending {
+  color: var(--warning);
+}
+
+.status-failed {
+  color: var(--danger);
+}
+
+/* ================= ALERTS ================= */
+.alert {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.alert-info {
+  background: #eff6ff;
+  color: var(--blue-dark);
+}
+
+.alert-success {
+  background: #dcfce7;
+  color: var(--success);
+}
+
+.alert-warning {
+  background: #fef3c7;
+  color: var(--warning);
+}
+
+/* ================= PROGRESS ================= */
+.progress-container {
+  margin-top: 1.5rem;
+}
+
+.progress-bar {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--blue));
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+}

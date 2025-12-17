@@ -1,0 +1,719 @@
+<!-- src/app/features/admin/admin-dashboard/admin-dashboard.component.html -->
+
+<div class="dashboard">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 4L4 14V34L24 44L44 34V14L24 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24 24V44" stroke="currentColor" stroke-width="2"/>
+          <path d="M24 24L44 14" stroke="currentColor" stroke-width="2"/>
+          <path d="M24 24L4 14" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </div>
+      <h2>Panel Admin</h2>
+      <p class="sidebar-subtitle">Sistema de Prácticas</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item" [class.active]="currentTab === 'dashboard'" (click)="setTab('dashboard')">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="nav-text">Dashboard</span>
+      </div>
+      <div class="nav-item" [class.active]="currentTab === 'students'" (click)="setTab('students')">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M4 17c0-3 2.5-5.5 6-5.5s6 2.5 6 5.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="nav-text">Estudiantes</span>
+        <span class="nav-badge">{{ students.length }}</span>
+      </div>
+      <div class="nav-item" [class.active]="currentTab === 'tutors'" (click)="setTab('tutors')">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="4" y="5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7 9h6M7 12h4" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="nav-text">Tutores</span>
+        <span class="nav-badge">{{ tutors.length }}</span>
+      </div>
+      <div class="nav-item" [class.active]="currentTab === 'coordinators'" (click)="setTab('coordinators')">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="7" cy="7" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="14" cy="7" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="10.5" cy="14" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="nav-text">Coordinadores</span>
+        <span class="nav-badge">{{ coordinators.length }}</span>
+      </div>
+    </nav>
+
+
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="main-content">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <h1 class="page-title">
+          <span *ngIf="currentTab === 'dashboard'">Dashboard</span>
+          <span *ngIf="currentTab === 'students'">Estudiantes</span>
+          <span *ngIf="currentTab === 'tutors'">Tutores</span>
+          <span *ngIf="currentTab === 'coordinators'">Coordinadores</span>
+          <span *ngIf="currentTab === 'profile'">Mi Perfil</span>
+        </h1>
+        <p class="breadcrumb">
+          <span>Inicio</span>
+          <span class="separator"> / </span>
+          <span class="current">
+            {{ currentTab === 'dashboard' ? 'Dashboard' : 
+               currentTab === 'students' ? 'Estudiantes' : 
+               currentTab === 'tutors' ? 'Tutores' : 
+               currentTab === 'coordinators' ? 'Coordinadores' : 'Perfil' }}
+          </span>
+        </p>
+      </div>
+
+      <div class="top-bar-right">
+        <div class="profile-menu-container">
+          <button class="profile-btn" (click)="toggleProfileMenu()">
+            <div class="profile-avatar-small">{{ admin.firstName?.charAt(0) }}{{ admin.lastName?.charAt(0) }}</div>
+            <span class="profile-name-small">{{ admin.firstName }}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          
+          <div class="profile-dropdown" *ngIf="showProfileMenu">
+            <div class="dropdown-header">
+              <div class="dropdown-avatar">{{ admin.firstName?.charAt(0) }}{{ admin.lastName?.charAt(0) }}</div>
+              <div class="dropdown-info">
+                <div class="dropdown-name">{{ admin.firstName }} {{ admin.lastName }}</div>
+                <div class="dropdown-email">{{ admin.email }}</div>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" (click)="setTab('profile'); showProfileMenu = false">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 14c0-2.5 2-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Editar Perfil</span>
+            </button>
+            <button class="dropdown-item logout" (click)="logout()">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M7 14L3 14C2.44772 14 2 13.5523 2 13L2 5C2 4.44772 2.44772 4 3 4L7 4" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 12L16 9L12 6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M6 9H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Cerrar Sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section *ngIf="currentTab === 'dashboard'" class="dashboard-section">
+      
+      <!-- CARDS DE ESTADÍSTICAS -->
+      <div class="stats-grid">
+        <div class="stat-card stat-students">
+          <div class="stat-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="10" r="5" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 24c0-4 3.5-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <div class="stat-label">Total Estudiantes</div>
+            <div class="stat-value">{{ students.length }}</div>
+            <div class="stat-trend positive">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 12V4M8 4L4 8M8 4l4 4" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span>Activos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card stat-tutors">
+          <div class="stat-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="6" y="8" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M11 13h10M11 18h7" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <div class="stat-label">Tutores</div>
+            <div class="stat-value">{{ tutors.length }}</div>
+            <div class="stat-trend positive">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 12V4M8 4L4 8M8 4l4 4" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span>Empresas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card stat-coordinators">
+          <div class="stat-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+              <circle cx="22" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+              <circle cx="17" cy="22" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <div class="stat-label">Coordinadores</div>
+            <div class="stat-value">{{ coordinators.length }}</div>
+            <div class="stat-trend neutral">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 8h8" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span>Activos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRÁFICAS -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Distribución por Carrera</h3>
+          </div>
+          <div class="chart-body">
+            <canvas id="careerChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Estudiantes por Período</h3>
+          </div>
+          <div class="chart-body">
+            <canvas id="periodChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESTUDIANTES ============ -->
+    <section *ngIf="currentTab === 'students'" class="data-section">
+      
+      <div class="section-toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/>
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input type="text" placeholder="Buscar por nombre o carrera..." [(ngModel)]="careerFilter" />
+          </div>
+          
+          <div class="filter-group">
+            <select class="filter-select" [(ngModel)]="periodFilter">
+              <option value="">Todos los períodos</option>
+              <option value="2024-1">2024-1</option>
+              <option value="2024-2">2024-2</option>
+              <option value="2025-1">2025-1</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <button class="btn btn-primary" (click)="openCreateStudent()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Nuevo Estudiante</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>
+                <input type="checkbox" class="checkbox" />
+              </th>
+              <th>Estudiante</th>
+              <th>Carrera</th>
+              <th>Período</th>
+              <th>Nivel</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of filteredStudents(); let i = index">
+              <td>
+                <input type="checkbox" class="checkbox" />
+              </td>
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar">{{ s.firstName?.charAt(0) }}{{ s.lastName?.charAt(0) }}</div>
+                  <div class="user-info">
+                    <div class="user-name">{{ s.firstName }} {{ s.lastName }}</div>
+                    <div class="user-email">{{ s.email }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge badge-career">{{ s.career }}</span>
+              </td>
+              <td>{{ s.period }}</td>
+              <td>
+                <span class="badge badge-level">{{ s.careerLevel ? s.careerLevel + '° Nivel' : 'N/A' }}</span>
+              </td>
+              <td class="text-right">
+                <div class="action-buttons">
+                  <button class="btn-icon" title="Ver detalles" (click)="viewStudentDetails(s)">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
+                      <circle cx="9" cy="9" r="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="btn-icon" title="Editar" (click)="editStudent(i)">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="M13 3l2 2-9 9H4v-2l9-9z" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </button>
+                  <button class="btn-icon btn-danger" title="Eliminar" (click)="deleteStudent(s.id)">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="M4 5h10M7 5V3h4v2M6 5v9h6V5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="table-footer">
+          <div class="showing-results">
+            Mostrando <strong>{{ filteredStudents().length }}</strong> de <strong>{{ students.length }}</strong>
+          </div>
+          <div class="pagination">
+            <button class="pagination-btn" disabled>Anterior</button>
+            <button class="pagination-btn active">1</button>
+            <button class="pagination-btn">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TUTORES ============ -->
+    <section *ngIf="currentTab === 'tutors'" class="data-section">
+      
+      <div class="section-toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/>
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input type="text" placeholder="Buscar tutores..." />
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <button class="btn btn-primary" (click)="openCreateTutor()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Nuevo</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>
+                <input type="checkbox" class="checkbox" />
+              </th>
+              <th>Tutor</th>
+              <th>Empresa</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let t of tutors; let i = index">
+              <td>
+                <input type="checkbox" class="checkbox" />
+              </td>
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar">{{ t.firstName?.charAt(0) }}{{ t.lastName?.charAt(0) }}</div>
+                  <div class="user-info">
+                    <div class="user-name">{{ t.firstName }} {{ t.lastName }}</div>
+                    <div class="user-email">{{ t.email }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge badge-company">{{ t.company }}</span>
+              </td>
+              <td class="text-right">
+                <div class="action-buttons">
+                  <button class="btn-icon" title="Editar" (click)="editTutor(i)">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="M13 3l2 2-9 9H4v-2l9-9z" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </button>
+                  <button class="btn-icon btn-danger" title="Eliminar" (click)="deleteTutor(t.id)">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="M4 5h10M7 5V3h4v2M6 5v9h6V5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ COORDINADORES ============ -->
+    <section *ngIf="currentTab === 'coordinators'" class="data-section">
+      
+      <div class="section-toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/>
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input type="text" placeholder="Buscar coordinadores..." />
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <button class="btn btn-primary" (click)="openCreateCoordinator()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Nuevo</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>
+                <input type="checkbox" class="checkbox" />
+              </th>
+              <th>Coordinador</th>
+              <th>Teléfono</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of coordinators; let i = index">
+              <td>
+                <input type="checkbox" class="checkbox" />
+              </td>
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar">{{ c.firstName?.charAt(0) }}{{ c.lastName?.charAt(0) }}</div>
+                  <div class="user-info">
+                    <div class="user-name">{{ c.firstName }} {{ c.lastName }}</div>
+                    <div class="user-email">{{ c.email }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>{{ c.phone || '-' }}</td>
+              <td class="text-right">
+                <div class="action-buttons">
+                  <button class="btn-icon" title="Editar" (click)="editCoordinator(i)">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="M13 3l2 2-9 9H4v-2l9-9z" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </button>
+                  <button class="btn-icon btn-danger" title="Eliminar" (click)="deleteCoordinator(c.id)">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="M4 5h10M7 5V3h4v2M6 5v9h6V5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ PERFIL ADMIN ============ -->
+    <section *ngIf="currentTab === 'profile'" class="profile-section">
+      
+      <div class="profile-card">
+        <div class="profile-card-header">
+          <h3>Información Personal</h3>
+          <p>Actualiza tu información de perfil</p>
+        </div>
+
+        <div class="profile-avatar-large">
+          <div class="avatar-circle">{{ admin.firstName?.charAt(0) }}{{ admin.lastName?.charAt(0) }}</div>
+        </div>
+
+        <form class="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombres</label>
+              <input type="text" [(ngModel)]="admin.firstName" name="firstName" placeholder="Nombres" />
+            </div>
+
+            <div class="form-group">
+              <label>Apellidos</label>
+              <input type="text" [(ngModel)]="admin.lastName" name="lastName" placeholder="Apellidos" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Correo Electrónico</label>
+              <input type="email" [(ngModel)]="admin.email" name="email" placeholder="correo@ejemplo.com" />
+            </div>
+
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" [(ngModel)]="admin.phone" name="phone" placeholder="0999999999" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary">Cancelar</button>
+            <button type="button" class="btn btn-primary" (click)="saveProfile()">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M16 5L7 14l-4-4" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              Guardar
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ MODAL CREAR/EDITAR ============ -->
+<div class="modal-overlay" *ngIf="showStudentModal || showTutorModal || showCoordinatorModal" (click)="closeModals()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <h3>
+        <span *ngIf="showStudentModal">{{ formData.id ? 'Editar' : 'Nuevo' }} Estudiante</span>
+        <span *ngIf="showTutorModal">{{ formData.id ? 'Editar' : 'Nuevo' }} Tutor</span>
+        <span *ngIf="showCoordinatorModal">{{ formData.id ? 'Editar' : 'Nuevo' }} Coordinador</span>
+      </h3>
+      <button class="modal-close" (click)="closeModals()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+
+    <form class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombres *</label>
+          <input type="text" [(ngModel)]="formData.firstName" name="firstName" placeholder="Nombres" />
+        </div>
+
+        <div class="form-group">
+          <label>Apellidos *</label>
+          <input type="text" [(ngModel)]="formData.lastName" name="lastName" placeholder="Apellidos" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Correo Electrónico *</label>
+        <input type="email" [(ngModel)]="formData.email" name="email" placeholder="correo@ejemplo.com" />
+      </div>
+
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="tel" [(ngModel)]="formData.phone" name="phone" placeholder="0999999999" />
+      </div>
+
+      <div class="form-group" *ngIf="showStudentModal">
+        <label>Carrera *</label>
+        <select [(ngModel)]="formData.career" name="career">
+          <option value="">Seleccione</option>
+          <option value="Desarrollo de Software">Desarrollo de Software</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Gastronomía">Gastronomía</option>
+          <option value="Diseño de Modas">Diseño de Modas</option>
+        </select>
+      </div>
+
+      <div class="form-group" *ngIf="showStudentModal">
+        <label>Período *</label>
+        <select [(ngModel)]="formData.period" name="period">
+          <option value="">Seleccione</option>
+          <option value="2024-1">2024-1</option>
+          <option value="2024-2">2024-2</option>
+          <option value="2025-1">2025-1</option>
+        </select>
+      </div>
+
+      <div class="form-group" *ngIf="showTutorModal">
+        <label>Empresa *</label>
+        <input type="text" [(ngModel)]="formData.company" name="company" placeholder="Nombre empresa" />
+      </div>
+    </form>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="closeModals()">Cancelar</button>
+      <button type="button" class="btn btn-primary"
+        (click)="showStudentModal ? saveStudent() : showTutorModal ? saveTutor() : saveCoordinator()">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M16 5L7 14l-4-4" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Guardar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL VER DETALLES ESTUDIANTE ============ -->
+<div class="modal-overlay" *ngIf="showStudentDetailsModal" (click)="closeStudentDetails()">
+  <div class="modal-container modal-large" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <div>
+        <h3>Información Completa del Estudiante</h3>
+        <p style="color: #6c757d; font-size: 0.875rem; margin: 0.5rem 0 0 0;">
+          Datos personales y académicos actualizados
+        </p>
+      </div>
+      <button class="modal-close" (click)="closeStudentDetails()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body" *ngIf="selectedStudent">
+      
+      <!-- HEADER CON AVATAR -->
+      <div class="student-details-header">
+        <div class="student-avatar-large">
+          {{ selectedStudent.firstName?.charAt(0) }}{{ selectedStudent.lastName?.charAt(0) }}
+        </div>
+        <div class="student-header-info">
+          <h2>{{ selectedStudent.firstName }} {{ selectedStudent.lastName }}</h2>
+          <p>{{ selectedStudent.email }}</p>
+          <div class="student-badges">
+            <span class="badge badge-career">{{ selectedStudent.career }}</span>
+            <span class="badge badge-period">{{ selectedStudent.period }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- DATOS PERSONALES -->
+      <h3 class="section-subtitle">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="display: inline; vertical-align: middle; margin-right: 0.5rem;">
+          <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M5 16c0-2.5 2-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        Datos Personales
+      </h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Nombres</label>
+          <span class="value">{{ selectedStudent.firstName }}</span>
+        </div>
+        <div class="info-item">
+          <label>Apellidos</label>
+          <span class="value">{{ selectedStudent.lastName }}</span>
+        </div>
+        <div class="info-item">
+          <label>Correo Electrónico</label>
+          <span class="value">{{ selectedStudent.email }}</span>
+        </div>
+        <div class="info-item">
+          <label>Teléfono</label>
+          <span class="value">{{ selectedStudent.phone || 'No especificado' }}</span>
+        </div>
+        <div class="info-item">
+          <label>Tipo de Sangre</label>
+          <span class="value">{{ selectedStudent.bloodType || 'No especificado' }}</span>
+        </div>
+        <div class="info-item" style="grid-column: 1 / -1;">
+          <label>Dirección</label>
+          <span class="value">{{ selectedStudent.address || 'No especificada' }}</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- INFORMACIÓN ACADÉMICA -->
+      <h3 class="section-subtitle">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="display: inline; vertical-align: middle; margin-right: 0.5rem;">
+          <path d="M10 2L2 7L10 12L18 7L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M2 15L10 20L18 15" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        Información Académica
+      </h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Carrera</label>
+          <span class="value">{{ selectedStudent.career }}</span>
+        </div>
+        <div class="info-item">
+          <label>Período Académico</label>
+          <span class="value">{{ selectedStudent.period }}</span>
+        </div>
+        <div class="info-item">
+          <label>Nivel de Carrera</label>
+          <span class="value">{{ selectedStudent.careerLevel ? selectedStudent.careerLevel + '° Nivel' : 'No especificado' }}</span>
+        </div>
+      </div>
+
+      <div class="alert alert-info" style="margin-top: 1.5rem;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 6v4M10 13v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Esta información es actualizada automáticamente cuando el estudiante modifica su perfil.</span>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="closeStudentDetails()">
+        Cerrar
+      </button>
+      <button type="button" class="btn btn-primary" (click)="editStudentFromDetails()">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M13 3l2 2-9 9H4v-2l9-9z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        Editar Estudiante
+      </button>
+    </div>
+  </div>
+</div>

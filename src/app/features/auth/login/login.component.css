@@ -1,0 +1,139 @@
+/* Contenedor principal con imagen de fondo */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+
+  background-image: url('https://yavirac.edu.ec/wp-content/uploads/2024/05/vision.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  position: relative;
+}
+
+/* Capa oscura para contraste */
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 0;
+}
+
+/* Tarjeta del login */
+.login-card {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(255, 255, 255, 0.397);
+  padding: 2rem;
+  border-radius: 12px;
+  width: 350px;
+  box-shadow: 0 6px 20px rgb(0, 0, 0);
+  text-align: center;
+}
+
+/* Logo en el header */
+.login-logo {
+  width: 180px;
+  display: block;
+  margin: 0 auto 1.5rem auto;
+  
+  /* Animación */
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: logoFadeIn 1s ease forwards;
+  animation-delay: 0.3s; /* pequeña demora */
+}
+
+/* Keyframes para fade-in + slide */
+@keyframes logoFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header p {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.9rem;
+  color: #000000;
+}
+
+/* Formulario */
+.login-form .form-group {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.login-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #000000;
+}
+
+.login-form input,
+.login-form select {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #555555;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.login-form input:focus,
+.login-form select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Error */
+.error-message {
+  color: red;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+  text-align: center;
+}
+
+/* Botón */
+.btn-login {
+  width: 100%;
+  padding: 0.6rem;
+  font-size: 1rem;
+  background-color: #2a5298;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-login:disabled {
+  background-color: #1e3c72;
+  cursor: not-allowed;
+}
+
+.btn-login:hover:not(:disabled) {
+  background-color: #95a5a6;
+}
+
+/* Footer */
+.login-footer {
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.login-footer a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+}

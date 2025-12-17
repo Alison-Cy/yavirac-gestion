@@ -1,0 +1,184 @@
+/* Contenedor principal con imagen de fondo */
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+
+  /* Imagen de fondo */
+  background-image: url('https://yavirac.edu.ec/wp-content/uploads/2024/05/vision.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+/* Opcional: overlay semi-transparente para mejorar contraste */
+.register-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* oscurece un poco la imagen */
+  z-index: 0;
+}
+
+/* Tarjeta de registro */
+.register-card {
+  position: relative; /* para estar sobre el overlay */
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.397); /* fondo casi sólido, con leve transparencia */
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgb(0, 0, 0);
+  box-sizing: border-box;
+}
+
+/* Header con logo */
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-logo {
+  width: 180px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+
+   /* Animación */
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: logoFadeIn 1s ease forwards;
+  animation-delay: 0.3s; /* pequeña demora */
+}
+
+/* Keyframes para fade-in + slide */
+@keyframes logoFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Formulario */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #000000;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #555555;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #1e3c72;
+  box-shadow: 0 0 5px rgba(30, 60, 114, 0.4);
+  outline: none;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box span {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  cursor: pointer;
+  transform: translateY(-50%);
+  color: #666;
+}
+
+.error-message {
+  background: #ffe5e5;
+  color: #b00020;
+  padding: 0.6rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.btn-register {
+  padding: 0.9rem;
+  border: none;
+  border-radius: 12px;
+  background: #2a5298;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-register:hover {
+  background: #1e3c72;
+}
+
+.btn-register:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+}
+
+.register-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.register-footer a {
+  color: #000000;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.register-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .register-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .login-logo {
+    width: 100px;
+  }
+}

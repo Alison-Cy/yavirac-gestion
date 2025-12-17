@@ -1,0 +1,66 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+     <!-- HEADER con LOGO -->
+    <div class="login-header">
+      <img src="https://ignug.yavirac.edu.ec/assets/images/web/logo_login.png" alt="Logo Yavirac" class="login-logo" />
+    </div>
+
+    <!-- FORM -->
+    <form [formGroup]="loginForm" (ngSubmit)="login()" class="login-form">
+
+      <!-- EMAIL -->
+      <div class="form-group">
+        <label>Correo Electrónico</label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="usuario@dominio.com"
+        />
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+        />
+      </div>
+
+      <!-- ROLE -->
+      <div class="form-group">
+        <label>Rol</label>
+        <select formControlName="role">
+          <option value="">Seleccione un rol</option>
+          <option *ngFor="let r of roles" [value]="r">
+            {{ r }}
+          </option>
+        </select>
+      </div>
+
+      <!-- ERROR -->
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <!-- BUTTON -->
+      <button
+        type="submit"
+        class="btn-login"
+        [disabled]="loginForm.invalid"
+      >
+        Iniciar Sesión
+      </button>
+
+    </form>
+
+    <!-- FOOTER -->
+    <div class="login-footer">
+      <a routerLink="/register">¿No tienes cuenta? Regístrate</a>
+    </div>
+
+  </div>
+</div>

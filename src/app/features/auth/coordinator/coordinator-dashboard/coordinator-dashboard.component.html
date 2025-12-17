@@ -1,0 +1,153 @@
+<div class="dashboard">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Panel Coordinador</h2>
+      <p class="user-welcome">
+        Bienvenido, <strong>{{ coordinator?.firstName }} {{ coordinator?.lastName }}</strong>
+      </p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item active">
+        <span class="nav-icon">📋</span>
+        <span>Estudiantes</span>
+      </div>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">🚪 Cerrar Sesión</button>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main-content">
+    <div class="dashboard-header">
+      <h1>Panel del Coordinador</h1>
+      <p class="breadcrumb">Inicio / Estudiantes</p>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-label">Total</div>
+        <div class="stat-value">{{ students.length }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-label">Aprobados</div>
+        <div class="stat-value">{{ getApprovedCount() }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱</div>
+        <div class="stat-label">Pendientes</div>
+        <div class="stat-value">{{ getPendingCount() }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">❌</div>
+        <div class="stat-label">Reprobados</div>
+        <div class="stat-value">{{ getFailedCount() }}</div>
+      </div>
+    </div>
+
+    <!-- ================= LISTADO DE ESTUDIANTES ================= -->
+    <div class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">Listado de Estudiantes</h2>
+      </div>
+
+      <div *ngIf="!loading" class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Carrera</th>
+              <th>Empresa</th>
+              <th>Nota Coordinador</th>
+              <th>Final</th>
+              <th>Estado</th>
+              <th>Proyecto</th>
+              <th>Institución</th>
+              <th>Horas</th>
+              <th>Estado Vinculación</th>
+              <th>Evidencia</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let student of students">
+              <td>{{ student.firstName }} {{ student.lastName }}</td>
+              <td>{{ student.career }}</td>
+              <td>{{ student.company }}</td>
+              <td>{{ student.gradeCoordinator || '-' }}</td>
+              <td>{{ student.finalGrade || '-' }}</td>
+              <td>
+                <span [ngClass]="getStatusClass(student.status)">
+                  {{ student.status }}
+                </span>
+              </td>
+              <td>{{ student.vinculationProject || '-' }}</td>
+              <td>{{ student.vinculationInstitution || '-' }}</td>
+              <td>{{ student.vinculationHours || 0 }}</td>
+              <td>
+                <span [ngClass]="getStatusClass(student.vinculationStatus)">
+                  {{ student.vinculationStatus || 'PENDIENTE' }}
+                </span>
+              </td>
+              <td>
+                <a *ngIf="student.vinculationEvidence" [href]="student.vinculationEvidence" target="_blank">
+                  Ver PDF
+                </a>
+                <span *ngIf="!student.vinculationEvidence">-</span>
+              </td>
+              <td>
+                <!-- Solo el coordinador puede aprobar/rechazar -->
+                <button 
+                  *ngIf="student.vinculationStatus === 'PENDING'"
+                  class="btn btn-accent btn-sm"
+                  (click)="approveVinculation(student)">
+                  ✅ Aprobar
+                </button>
+                <button 
+                  *ngIf="student.vinculationStatus === 'PENDING'"
+                  class="btn btn-danger btn-sm"
+                  (click)="rejectVinculation(student)">
+                  ❌ Rechazar
+                </button>
+                <button class="btn btn-accent btn-sm" (click)="openGradeModal(student)">
+                  Calificar
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="loading" class="loading-state">
+        <p>Cargando estudiantes...</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal Calificación -->
+<div class="modal" *ngIf="showGradeModal" (click)="closeGradeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h3>Asignar Nota</h3>
+
+    <p *ngIf="selectedStudent">
+      {{ selectedStudent.firstName }} {{ selectedStudent.lastName }}
+    </p>
+
+    <input
+      type="number"
+      [(ngModel)]="gradeInput"
+      min="0"
+      max="100"
+    />
+
+    <div style="margin-top: 1rem;">
+      <button class="btn btn-secondary" (click)="closeGradeModal()">Cancelar</button>
+      <button class="btn btn-primary" (click)="saveGrade()">Guardar</button>
+    </div>
+  </div>
+</div>
